@@ -6,6 +6,8 @@ export function renderPeopleOperationsTemplate(content, escapeHtml) {
       }[char]));
   const data = content || {};
   const person = data.personal_information || {};
+  const photoUrl = String(person.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="po-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(data.hidden_sections || []);
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section class="po-section" data-section="' + key + '"><h2>' + title + '</h2>' + body + '</section>'
@@ -46,9 +48,9 @@ export function renderPeopleOperationsTemplate(content, escapeHtml) {
   const markup =
     '<div class="resume-template-people-operations">' +
       '<header class="po-header"><div class="po-kicker">PEOPLE STRATEGY / CULTURE / PERFORMANCE</div>' +
-        '<h1>' + e(person.full_name || "Your Name") + '</h1>' +
+        '<div class="po-identity">' + photo + '<div class="po-identity-copy"><h1>' + e(person.full_name || "Your Name") + '</h1>' +
         '<p class="po-title">' + e(person.professional_title || "People & Culture Professional") + '</p>' +
-        '<div class="po-contact">' + contact.join("<span>•</span>") + "</div></header>" +
+        '<div class="po-contact">' + contact.join("<span>•</span>") + "</div></div></div></header>" +
       '<div class="po-principles"><div><b>ATTRACT</b><span>Build strong talent pipelines</span></div>' +
         '<div><b>ENABLE</b><span>Design meaningful employee journeys</span></div>' +
         '<div><b>MEASURE</b><span>Turn people insights into action</span></div></div>' +
