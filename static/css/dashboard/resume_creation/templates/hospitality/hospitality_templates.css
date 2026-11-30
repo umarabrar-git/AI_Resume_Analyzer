@@ -57,3 +57,6 @@
 
 /* Optional candidate profile photo */
 .gx-header{position:relative}.gx-profile-photo{position:absolute;top:54px;right:38px;width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);background:#fff}.gx-header h1{padding-right:92px}@media(max-width:600px){.gx-profile-photo{top:48px;right:21px;width:62px;height:62px}.gx-header h1{padding-right:72px}}@media print{.gx-profile-photo{print-color-adjust:exact}}
+
+/* Optional candidate profile photo for Service Standard */
+.ss-header{position:relative}.ss-profile-photo{position:absolute;top:58px;right:40px;width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.85);background:#fff}.ss-header h1{padding-right:92px}@media(max-width:600px){.ss-profile-photo{top:48px;right:21px;width:62px;height:62px}.ss-header h1{padding-right:72px}}@media print{.ss-profile-photo{print-color-adjust:exact}}
