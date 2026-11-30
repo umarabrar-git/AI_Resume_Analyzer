@@ -6,6 +6,10 @@ export function renderServiceStandardTemplate(content, escapeHtml) {
   const data = content || {};
   const person = data.personal_information || {};
   const hidden = new Set(data.hidden_sections || []);
+  const photoUrl = String(person.profile_photo || "").trim();
+  const profilePhoto = /^https?:\/\//i.test(photoUrl)
+    ? '<img class="ss-profile-photo" src="' + e(photoUrl) + '" alt="Candidate profile photo">'
+    : "";
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section class="ss-section" data-section="' + key + '"><h2>' + title + '</h2>' + body + '</section>' : "";
   const dates = (item) => [item.start_date || "", item.current ? "Present" : (item.end_date || "")]
@@ -37,7 +41,7 @@ export function renderServiceStandardTemplate(content, escapeHtml) {
   const certifications = (data.certifications || []).map((item) =>
     "<p><strong>" + e(item.name || "") + "</strong>" + (item.issuer ? " · " + e(item.issuer) : "") + "</p>").join("");
   const markup = '<div class="resume-template-service-standard"><header class="ss-header">' +
-    '<div class="ss-eyebrow">HOSPITALITY · FOOD SERVICE · TRAVEL</div><h1>' + e(person.full_name || "Your Name") + "</h1>" +
+    '<div class="ss-eyebrow">HOSPITALITY · FOOD SERVICE · TRAVEL</div>' + profilePhoto + '<h1>' + e(person.full_name || "Your Name") + "</h1>" +
     '<p class="ss-title">' + e(person.professional_title || "Hospitality & Guest Services Professional") + "</p>" +
     '<div class="ss-contact">' + contact.join('<span>•</span>') + "</div></header>" +
     '<div class="ss-principles"><span>GUEST FIRST</span><span>OPERATIONAL EXCELLENCE</span><span>CONSISTENT SERVICE</span></div>' +
