@@ -5,6 +5,8 @@ export function renderCounselPortfolioTemplate(content, escapeHtml) {
     })[char]);
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="lc-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(data.hidden_sections || []);
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section data-section="' + key + '"><div class="lc-section-label">COUNSEL PROFILE</div><h2>' + title + '</h2>' + body + '</section>' : "";
@@ -28,8 +30,8 @@ export function renderCounselPortfolioTemplate(content, escapeHtml) {
   const credentials = (data.certifications || []).map(item => '<div class="lc-credential"><strong>' + e(item.name || "") + '</strong>' +
     '<span>' + e(item.issuer || "") + '</span></div>').join("");
   return '<div class="resume-template-counsel-portfolio"><header class="lc-header"><div class="lc-monogram">LC</div><div class="lc-overline">LEGAL COUNSEL · STRATEGY · GOVERNANCE</div>' +
-    '<h1>' + e(personal.full_name || "Your Name") + '</h1><p>' + e(personal.professional_title || "Counsel & Legal Advisor") + '</p>' +
-    '<div class="lc-contact">' + contact.join('<span>◆</span>') + '</div></header><div class="lc-layout"><aside class="lc-rail">' +
+    '<div class="lc-identity">' + photo + '<div class="lc-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1><p>' + e(personal.professional_title || "Counsel & Legal Advisor") + '</p>' +
+    '<div class="lc-contact">' + contact.join('<span>◆</span>') + '</div></div></div></header><div class="lc-layout"><aside class="lc-rail">' +
     section("skills", "Practice Expertise", skills) + section("certifications", "Admissions & Credentials", credentials) +
     section("education", "Legal Education", education) + '</aside><main class="lc-main">' +
     section("summary", "Counsel Perspective", data.summary ? '<p class="lc-summary">' + e(data.summary) + '</p>' : "") +
