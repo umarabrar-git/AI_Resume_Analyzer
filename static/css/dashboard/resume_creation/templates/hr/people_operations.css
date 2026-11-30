@@ -34,3 +34,8 @@
 .template-sample--people-operations::after{content:"";position:absolute;left:9%;bottom:10%;width:27%;height:38%;border-right:2px solid #b66b4b;background:repeating-linear-gradient(to bottom,#c9d0d2 0 3px,transparent 3px 8px)}
 @media(max-width:600px){.po-header{padding:27px 22px}.po-principles{grid-template-columns:1fr}.po-layout{grid-template-columns:1fr}.po-sidebar{padding:22px;border-right:0;border-bottom:1px solid #ded6ce}.po-main{padding:23px}.po-role-head{display:block}}
 @media print{.resume-preview.template-people_operations{padding:0;box-shadow:none;border:0}.resume-template-people-operations{width:210mm;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Optional candidate profile photo */
+.po-identity{display:flex;align-items:center;gap:20px;min-width:0}.po-identity-copy{min-width:0}.po-profile-photo{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border-radius:50%;border:3px solid #e2ae91;background:#eee8e1}.po-identity h1{min-width:0}
+@media(max-width:600px){.po-profile-photo{width:72px;height:72px;flex-basis:72px}}
+@media print{.po-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
