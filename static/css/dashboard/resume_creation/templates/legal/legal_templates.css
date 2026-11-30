@@ -63,3 +63,8 @@
 .template-sample--counsel-portfolio:after{content:"";position:absolute;right:8%;bottom:12%;width:49%;height:42%;border-top:2px solid #9a7547;background:repeating-linear-gradient(to bottom,#d9d2c7 0 2px,transparent 2px 8px)}
 @media(max-width:620px){.resume-template-legal-associate{padding:28px 24px}.la-entry-head{gap:6px}.resume-template-counsel-portfolio .lc-header{padding:30px 25px}.lc-monogram{right:22px;top:25px}.lc-layout{grid-template-columns:1fr}.lc-rail{padding:22px;border-right:0;border-bottom:1px solid var(--lc-line)}.lc-main{padding:23px 25px}}
 @media print{.resume-preview.template-legal_associate,.resume-preview.template-counsel_portfolio{padding:0;border:0;box-shadow:none}.resume-template-legal-associate,.resume-template-counsel-portfolio{width:210mm;min-height:297mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lc-layout{min-height:0}}
+
+/* Optional candidate profile photo */
+.lc-identity{display:flex;align-items:center;gap:20px;min-width:0}.lc-identity-copy{min-width:0;flex:1}.lc-profile-photo{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border:2px solid var(--lc-gold);border-radius:50%;background:var(--lc-paper)}.lc-identity h1{max-width:100%}
+@media(max-width:620px){.lc-profile-photo{width:72px;height:72px;flex-basis:72px}}
+@media print{.lc-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
