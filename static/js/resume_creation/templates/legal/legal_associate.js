@@ -5,6 +5,8 @@ export function renderLegalAssociateTemplate(content, escapeHtml) {
     })[char]);
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="la-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(data.hidden_sections || []);
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section data-section="' + key + '"><h2>' + title + '</h2>' + body + '</section>' : "";
@@ -31,8 +33,8 @@ export function renderLegalAssociateTemplate(content, escapeHtml) {
   const credentials = (data.certifications || []).map(item => '<li><strong>' + e(item.name || "") + '</strong>' +
     (item.issuer ? ' — ' + e(item.issuer) : "") + '</li>').join("");
   return '<div class="resume-template-legal-associate"><header class="la-header"><div class="la-kicker">LEGAL PRACTICE · COMPLIANCE · ADVOCACY</div>' +
-    '<h1>' + e(personal.full_name || "Your Name") + '</h1><p class="la-title">' + e(personal.professional_title || "Legal Professional") + '</p>' +
-    '<div class="la-contact">' + contact.join('<span>•</span>') + '</div></header><main class="la-body">' +
+    '<div class="la-identity">' + photo + '<div class="la-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="la-title">' + e(personal.professional_title || "Legal Professional") + '</p>' +
+    '<div class="la-contact">' + contact.join('<span>•</span>') + '</div></div></div></header><main class="la-body">' +
     section("summary", "Professional Summary", data.summary ? '<p>' + e(data.summary) + '</p>' : "") +
     section("experience", "Legal Experience", experience) +
     section("education", "Education & Legal Training", education) +
