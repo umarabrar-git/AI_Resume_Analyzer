@@ -63,3 +63,8 @@
 .template-sample--growth-engine::after{content:"";position:absolute;right:9%;bottom:12%;width:31%;height:35%;border-left:2px solid #789a36;background:repeating-linear-gradient(to bottom,#d9e5c7 0 4px,transparent 4px 9px)}
 @media(max-width:600px){.ge-header{padding:25px 21px}.ge-thesis{grid-template-columns:1fr}.ge-columns{grid-template-columns:1fr}.ge-sidebar{padding:22px;border-right:0;border-bottom:1px solid #d9e1cf}.ge-main{padding:22px}}
 @media print{.resume-preview.template-growth_engine{padding:0;box-shadow:none;border:0}.resume-template-growth-engine{width:210mm;min-height:297mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Optional candidate profile photos */
+.cs-identity,.ss-identity{display:flex;align-items:center;gap:20px;min-width:0}.cs-identity-copy,.ss-identity-copy{min-width:0;flex:1}.cs-profile-photo,.ss-profile-photo{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border-radius:50%;border:3px solid #4e9ca0;background:#eff5f3}.ss-profile-photo{border-color:#c05b43;background:#f6eee9}.cs-identity h1,.ss-identity h1{min-width:0}
+@media(max-width:600px){.cs-profile-photo,.ss-profile-photo{width:72px;height:72px;flex-basis:72px}}
+@media print{.cs-profile-photo,.ss-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
