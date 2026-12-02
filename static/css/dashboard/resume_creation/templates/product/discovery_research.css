@@ -162,3 +162,8 @@
   .resume-template-discovery-research .dr-entry,
   .resume-template-discovery-research .dr-project { break-inside: avoid; page-break-inside: avoid; }
 }
+
+/* Optional candidate profile photo */
+.resume-template-discovery-research .dr-identity{display:flex;align-items:center;gap:1rem;min-width:0}.resume-template-discovery-research .dr-identity-copy{min-width:0;flex:1}.resume-template-discovery-research .dr-profile-photo{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border:3px solid var(--dr-line);border-radius:50%;background:#f6f5fc}
+@media(max-width:560px){.resume-template-discovery-research .dr-profile-photo{width:66px;height:66px;flex-basis:66px}}
+@media print{.resume-template-discovery-research .dr-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
