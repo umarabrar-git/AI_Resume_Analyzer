@@ -10,6 +10,8 @@ export function renderProductImpactTemplate(content, escapeHtml) {
   const e = typeof escapeHtml === "function" ? escapeHtml : fallbackEscape;
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="pi-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(Array.isArray(data.hidden_sections) ? data.hidden_sections : []);
   const list = (value) => Array.isArray(value) ? value : [];
   const safeUrl = (value) => {
@@ -113,8 +115,8 @@ export function renderProductImpactTemplate(content, escapeHtml) {
     '<div class="resume-template-product-impact">' +
       '<header class="pi-header">' +
         '<div class="pi-header-top"><span class="pi-kicker">PRODUCT / STRATEGY / DELIVERY</span><span class="pi-header-index">PROFILE · 02</span></div>' +
-        '<div class="pi-header-grid"><div><h1>' + e(personal.full_name || "Your Name") + '</h1>' +
-        '<p class="pi-title">' + e(personal.professional_title || "") + '</p></div>' +
+        '<div class="pi-header-grid"><div class="pi-identity">' + photo + '<div class="pi-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1>' +
+        '<p class="pi-title">' + e(personal.professional_title || "") + '</p></div></div>' +
         '<div class="pi-contact">' + contact.join("") + "</div></div>" +
         '<div class="pi-ribbon"><span>DISCOVERY</span><i></i><span>DECISIONS</span><i></i><span>OUTCOMES</span></div>' +
       '</header><div class="pi-layout">' +

@@ -11,6 +11,8 @@ export function renderProductManagerTemplate(content, escapeHtml) {
   const e = typeof escapeHtml === "function" ? escapeHtml : fallbackEscape;
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="pm-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(Array.isArray(data.hidden_sections) ? data.hidden_sections : []);
   const list = (value) => Array.isArray(value) ? value : [];
   const safeUrl = (value) => {
@@ -103,8 +105,8 @@ export function renderProductManagerTemplate(content, escapeHtml) {
 
   root.innerHTML =
     '<div class="resume-template-product-manager"><header class="pm-header"><div class="pm-header-main">' +
-    '<p class="pm-eyebrow">PRODUCT LEADERSHIP</p><h1>' + e(personal.full_name || "Your Name") + '</h1>' +
-    '<p class="pm-title">' + e(personal.professional_title || "") + '</p></div>' +
+    '<p class="pm-eyebrow">PRODUCT LEADERSHIP</p><div class="pm-identity">' + photo + '<div class="pm-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1>' +
+    '<p class="pm-title">' + e(personal.professional_title || "") + '</p></div></div></div>' +
     '<div class="pm-contact">' + contact.join(' <span aria-hidden="true">·</span> ') +
     "</div></header><main>" +
     section("summary", "Product Profile", data.summary ? "<p>" + e(data.summary) + "</p>" : "") +

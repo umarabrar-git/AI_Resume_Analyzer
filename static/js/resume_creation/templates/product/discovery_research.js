@@ -6,6 +6,8 @@ export function renderDiscoveryResearchTemplate(content, escapeHtml) {
   const e = typeof escapeHtml === "function" ? escapeHtml : fallbackEscape;
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="dr-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(Array.isArray(data.hidden_sections) ? data.hidden_sections : []);
   const list = (value) => Array.isArray(value) ? value : [];
   const safeUrl = (value) => {
@@ -78,7 +80,7 @@ export function renderDiscoveryResearchTemplate(content, escapeHtml) {
 
   root.innerHTML =
     '<div class="resume-template-discovery-research"><header class="dr-header"><div class="dr-kicker">PRODUCT DISCOVERY / RESEARCH</div>' +
-    '<div class="dr-identity"><div><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="dr-title">' +
+    '<div class="dr-identity">' + photo + '<div class="dr-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="dr-title">' +
     e(personal.professional_title || "") + '</p></div><div class="dr-contact">' + contact.join(' <span aria-hidden="true">•</span> ') +
     '</div></div><div class="dr-positioning">' + (data.summary ? e(data.summary) : "") + "</div></header><main>" +
     section("skills", "Research toolkit", skills) +

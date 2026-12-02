@@ -147,3 +147,8 @@
   }
   .resume-template-product-manager .pm-entry { break-inside: avoid; page-break-inside: avoid; }
 }
+
+/* Optional candidate profile photo */
+.resume-template-product-manager .pm-identity{display:flex;align-items:center;gap:1rem;min-width:0}.resume-template-product-manager .pm-identity-copy{min-width:0;flex:1}.resume-template-product-manager .pm-profile-photo{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border:2px solid var(--pm-line);border-radius:50%;background:#edf3f5}
+@media(max-width:560px){.resume-template-product-manager .pm-profile-photo{width:68px;height:68px;flex-basis:68px}}
+@media print{.resume-template-product-manager .pm-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
