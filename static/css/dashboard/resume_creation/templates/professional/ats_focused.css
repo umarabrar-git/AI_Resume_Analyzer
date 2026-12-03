@@ -29,3 +29,7 @@
 .ats-custom{margin-bottom:19px}
 .ats-custom-item{margin-bottom:9px}
 @media print{.resume-preview.template-ats_focused{padding:0;box-shadow:none;border:0}.resume-template-ats-focused{width:210mm;min-height:297mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ats-entry,.resume-template-ats-focused section{break-inside:avoid;page-break-inside:avoid}}
+/* Optional candidate profile photo */
+.resume-template-ats-focused .ats-identity{display:flex;align-items:center;justify-content:center;gap:14px}.resume-template-ats-focused .ats-identity-copy{min-width:0}.resume-template-ats-focused .ats-profile-photo{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border:2px solid var(--line);border-radius:50%;background:#f5f6f7}.resume-template-ats-focused .ats-contact{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 13px;color:var(--muted);font-size:7.5px}.resume-template-ats-focused .ats-contact a{color:inherit;text-decoration:none}
+@media(max-width:520px){.resume-template-ats-focused .ats-profile-photo{width:62px;height:62px;flex-basis:62px}}
+@media print{.resume-template-ats-focused .ats-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
