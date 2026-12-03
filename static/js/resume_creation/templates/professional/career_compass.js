@@ -6,6 +6,8 @@ export function renderCareerCompassTemplate(content, escapeHtml) {
     String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="cc-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const list = (items, render) => (Array.isArray(items) ? items : []).map(render).join("");
   const dates = (item) => [item.start_date || "", item.current ? "Present" : (item.end_date || "")]
     .filter(Boolean).map(e).join(" – ");
@@ -61,7 +63,7 @@ export function renderCareerCompassTemplate(content, escapeHtml) {
         (entry.description ? "<p>" + e(entry.description) + "</p>" : "") + bullets(entry.bullets || []) + "</article>")) : "");
   return '<div class="resume-template-career-compass">' +
     '<header class="cc-header"><div class="cc-overline"><span>CAREER PROFILE</span><span>STRATEGY / EXECUTION / IMPACT</span></div>' +
-    '<div class="cc-identity"><div><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="cc-title">' +
+    '<div class="cc-identity">' + photo + '<div class="cc-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="cc-title">' +
     e(personal.professional_title || "Professional Title") + "</p></div><div class=\"cc-emblem\" aria-hidden=\"true\"><span></span><span></span><span></span><b>N</b></div></div>" +
     (contacts.length ? '<div class="cc-contact">' + contacts.join('<span aria-hidden="true">/</span>') + "</div>" : "") +
     '</header><div class="cc-body"><main class="cc-main">' +
