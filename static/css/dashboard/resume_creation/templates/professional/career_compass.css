@@ -187,3 +187,8 @@
   .resume-template-career-compass .cc-section,
   .resume-template-career-compass article { break-inside: avoid; }
 }
+
+/* Optional candidate profile photo */
+.resume-template-career-compass .cc-identity{justify-content:flex-start;gap:16px}.resume-template-career-compass .cc-identity-copy{min-width:0;flex:1}.resume-template-career-compass .cc-profile-photo{width:84px;height:84px;flex:0 0 84px;object-fit:cover;border:2px solid var(--cc-gold);border-radius:50%;background:var(--cc-paper)}
+@media(max-width:640px){.resume-template-career-compass .cc-profile-photo{width:68px;height:68px;flex-basis:68px}}
+@media print{.resume-template-career-compass .cc-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
