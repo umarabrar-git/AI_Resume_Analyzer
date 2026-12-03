@@ -136,3 +136,8 @@
   .resume-template-ats-professional .ap-entry { break-inside: avoid; page-break-inside: avoid; }
   .resume-template-ats-professional main > section { break-inside: auto; }
 }
+
+/* Optional candidate profile photo */
+.resume-template-ats-professional .ap-identity{display:flex;align-items:center;gap:1rem;min-width:0}.resume-template-ats-professional .ap-identity-copy{min-width:0;flex:1}.resume-template-ats-professional .ap-profile-photo{width:82px;height:82px;flex:0 0 82px;object-fit:cover;border:2px solid var(--ap-rule);border-radius:50%;background:#edf1f5}
+@media(max-width:520px){.resume-template-ats-professional .ap-profile-photo{width:66px;height:66px;flex-basis:66px}}
+@media print{.resume-template-ats-professional .ap-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
