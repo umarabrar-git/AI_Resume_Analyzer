@@ -1,6 +1,8 @@
 export function renderCareerCompassTemplate(content, escapeHtml) {
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="cc-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(data.hidden_sections || []);
   const e = typeof escapeHtml === "function" ? escapeHtml : (value) =>
     String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
@@ -61,7 +63,7 @@ export function renderCareerCompassTemplate(content, escapeHtml) {
         (entry.description ? "<p>" + e(entry.description) + "</p>" : "") + bullets(entry.bullets || []) + "</article>")) : "");
   return '<div class="resume-template-career-compass">' +
     '<header class="cc-header"><div class="cc-overline"><span>CAREER PROFILE</span><span>STRATEGY / EXECUTION / IMPACT</span></div>' +
-    '<div class="cc-identity"><div><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="cc-title">' +
+    '<div class="cc-identity">' + photo + '<div class="cc-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1><p class="cc-title">' +
     e(personal.professional_title || "Professional Title") + "</p></div><div class=\"cc-emblem\" aria-hidden=\"true\"><span></span><span></span><span></span><b>N</b></div></div>" +
     (contacts.length ? '<div class="cc-contact">' + contacts.join('<span aria-hidden="true">/</span>') + "</div>" : "") +
     '</header><div class="cc-body"><main class="cc-main">' +
