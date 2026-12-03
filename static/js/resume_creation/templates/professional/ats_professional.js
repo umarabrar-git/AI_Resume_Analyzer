@@ -11,6 +11,8 @@ export function renderATSProfessionalTemplate(content, escapeHtml) {
   const e = typeof escapeHtml === "function" ? escapeHtml : fallbackEscape;
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="ap-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(Array.isArray(data.hidden_sections) ? data.hidden_sections : []);
   const list = (value) => Array.isArray(value) ? value : [];
   const safeUrl = (value) => {
@@ -103,8 +105,8 @@ export function renderATSProfessionalTemplate(content, escapeHtml) {
 
   root.innerHTML =
     '<div class="resume-template-ats-professional"><header class="ap-header">' +
-    '<h1>' + e(personal.full_name || "Your Name") + '</h1>' +
-    '<p class="ap-title">' + e(personal.professional_title || "") + '</p>' +
+    '<div class="ap-identity">' + photo + '<div class="ap-identity-copy"><h1>' + e(personal.full_name || "Your Name") + '</h1>' +
+    '<p class="ap-title">' + e(personal.professional_title || "") + '</p></div></div>' +
     '<div class="ap-contact">' + contact.join(" <span>|</span> ") + "</div></header><main>" +
     section("summary", "Professional Summary", data.summary ? '<p>' + e(data.summary) + "</p>" : "") +
     section("skills", "Core Competencies", skills) +
