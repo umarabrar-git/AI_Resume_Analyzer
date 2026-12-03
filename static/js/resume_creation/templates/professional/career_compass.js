@@ -1,13 +1,13 @@
 export function renderCareerCompassTemplate(content, escapeHtml) {
   const data = content || {};
   const personal = data.personal_information || {};
-  const photoUrl = String(personal.profile_photo || "").trim();
-  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="cc-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const hidden = new Set(data.hidden_sections || []);
   const e = typeof escapeHtml === "function" ? escapeHtml : (value) =>
     String(value == null ? "" : value).replace(/[&<>"']/g, (char) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
+  const photoUrl = String(personal.profile_photo || "").trim();
+  const photo = /^https?:\/\//i.test(photoUrl) ? '<img class="cc-profile-photo" src="' + e(photoUrl) + '" alt="Profile photo" loading="lazy">' : "";
   const list = (items, render) => (Array.isArray(items) ? items : []).map(render).join("");
   const dates = (item) => [item.start_date || "", item.current ? "Present" : (item.end_date || "")]
     .filter(Boolean).map(e).join(" – ");
