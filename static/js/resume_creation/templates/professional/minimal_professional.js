@@ -2,6 +2,8 @@ export function renderMinimalProfessionalTemplate(content, escapeHtml) {
   const root=document.createElement("div");
   const e=typeof escapeHtml==="function"?escapeHtml:(v)=>String(v||"");
   const p=content.personal_information||{};
+  const photoUrl=typeof p.profile_photo==="string"&&/^https?:\/\//i.test(p.profile_photo.trim())?e(p.profile_photo.trim()):"";
+  const photo=photoUrl?'<img class="minimal-photo" src="'+photoUrl+'" alt="Profile photo">':"";
   const skillsByCategory=content.skills_by_category||{};
   const hidden=new Set(content.hidden_sections||[]);
   const has=(v)=>String(v||"").trim();
@@ -22,7 +24,7 @@ export function renderMinimalProfessionalTemplate(content, escapeHtml) {
 
   const customs=(content.custom_sections||[]).filter(x=>x.items?.length).map(s=>'<section class="minimal-custom"><h2>'+e(s.title||"Custom Section")+"</h2>"+s.items.map(x=>'<article class="minimal-custom-item"><div class="minimal-entry-head"><h3 class="minimal-entry-title">'+e(x.title||"")+(x.subtitle?" · "+e(x.subtitle):"")+'</h3><span class="minimal-entry-date">'+e(x.date||"")+"</span></div>"+(x.description?'<p class="minimal-description">'+e(x.description)+"</p>":"")+(x.bullets?.length?'<ul>'+bullets(x.bullets)+"</ul>":"")+"</article>").join("")+"</section>").join("");
 
-  root.innerHTML='<div class="resume-template-minimal-professional"><header class="minimal-header"><div><h1>'+e(p.full_name||"Your Name")+'</h1><p>'+e(p.professional_title||"")+'</p></div><div class="minimal-contact">'+contact.join("<br>")+'</div></header><main>'+
+  root.innerHTML='<div class="resume-template-minimal-professional"><header class="minimal-header">'+photo+'<div class="minimal-identity"><h1>'+e(p.full_name||"Your Name")+'</h1><p>'+e(p.professional_title||"")+'</p></div><div class="minimal-contact">'+contact.join("<br>")+'</div></header><main>'+
     section("summary",content.summary?'<p class="minimal-summary">'+e(content.summary)+"</p>":"", "Profile")+
     section("career_objective",content.career_objective?'<p class="minimal-objective">'+e(content.career_objective)+"</p>":"", "Career Objective")+
     section("experience",experience,"Experience")+section("education",education,"Education")+section("projects",projects,"Selected Projects")+
