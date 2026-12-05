@@ -2,7 +2,9 @@
 .resume-preview.template-minimal_professional{padding:0;background:#fff}
 .resume-template-minimal-professional{--ink:#20252b;--muted:#66717c;--line:#d9dee3;--accent:#2d3338;width:100%;min-height:1050px;padding:44px 52px;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45;box-sizing:border-box}
 .resume-template-minimal-professional *{box-sizing:border-box}
-.minimal-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding-bottom:18px;border-bottom:2px solid var(--accent);margin-bottom:24px}
+.minimal-header{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:center;padding-bottom:18px;border-bottom:2px solid var(--accent);margin-bottom:24px}
+.minimal-photo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid var(--line)}
+.minimal-identity{min-width:0}
 .minimal-header h1{margin:0;font-size:29px;line-height:1.05;font-weight:800;letter-spacing:.4px}
 .minimal-header p{margin:7px 0 0;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
 .minimal-contact{max-width:270px;text-align:right;color:var(--muted);font-size:7.8px;line-height:1.7}
@@ -28,4 +30,5 @@
 .minimal-cert{font-size:8px;margin-bottom:6px}
 .minimal-custom{margin-bottom:21px}
 .minimal-custom-item{margin-bottom:10px}
+@media(max-width:600px){.resume-template-minimal-professional{padding:28px 24px}.minimal-header{grid-template-columns:64px minmax(0,1fr);gap:14px}.minimal-photo{width:64px;height:64px}.minimal-contact{grid-column:1/-1;text-align:left;max-width:none}}
 @media print{.resume-preview.template-minimal_professional{padding:0;box-shadow:none;border:0}.resume-template-minimal-professional{width:210mm;min-height:297mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.minimal-entry,.resume-template-minimal-professional section{break-inside:avoid;page-break-inside:avoid}}
