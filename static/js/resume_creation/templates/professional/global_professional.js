@@ -7,6 +7,10 @@ export function renderGlobalProfessionalTemplate(content, escapeHtml) {
       })[char]);
   const data = content || {};
   const p = data.personal_information || {};
+  const photoUrl = typeof p.profile_photo === "string" && /^https?:\/\//i.test(p.profile_photo.trim())
+    ? e(p.profile_photo.trim())
+    : "";
+  const photo = photoUrl ? '<img class="gp-photo" src="' + photoUrl + '" alt="Profile photo">' : "";
   const hidden = new Set(data.hidden_sections || []);
   const dates = (item) => {
     const start = item.start_date || "";
@@ -90,9 +94,9 @@ export function renderGlobalProfessionalTemplate(content, escapeHtml) {
   ).join("");
 
   root.innerHTML =
-    '<div class="resume-template-global-professional"><header class="gp-header"><h1>' +
+    '<div class="resume-template-global-professional"><header class="gp-header">' + photo + '<div class="gp-identity"><h1>' +
     e(p.full_name || "Your Name") + "</h1><p>" + e(p.professional_title || "Professional") +
-    "</p><div>" + contact.join("<span>•</span>") + "</div></header><main>" +
+    "</p></div><div class=\"gp-contact\">" + contact.join("<span>•</span>") + "</div></header><main>" +
     section("summary", data.summary ? '<p class="gp-summary">' + e(data.summary) + "</p>" : "", "Professional Summary") +
     section("skills", skills ? '<div class="gp-skills">' + skills + "</div>" : "", "Core Competencies") +
     section("experience", experience, "Professional Experience") +

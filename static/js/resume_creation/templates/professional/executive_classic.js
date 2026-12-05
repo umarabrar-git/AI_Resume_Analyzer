@@ -2,6 +2,8 @@ export function renderExecutiveClassicTemplate(content, escapeHtml) {
   const root=document.createElement("div");
   const e=typeof escapeHtml==="function"?escapeHtml:(v)=>String(v||"");
   const p=content.personal_information||{};
+  const photoUrl=typeof p.profile_photo==="string"&&/^https?:\/\//i.test(p.profile_photo.trim())?e(p.profile_photo.trim()):"";
+  const photo=photoUrl?'<img class="executive-photo" src="'+photoUrl+'" alt="Profile photo">':"";
   const hidden=new Set(content.hidden_sections||[]);
   const dates=(x)=>{const s=x.start_date||"",n=x.current?"Present":(x.end_date||"");return s||n?e(s)+(s||n?" – ":"")+e(n):""};
   const bullets=(a)=>Array.isArray(a)?a.filter(Boolean).map(v=>"<li>"+e(v)+"</li>").join(""):"";
@@ -18,7 +20,7 @@ export function renderExecutiveClassicTemplate(content, escapeHtml) {
   const langs=(content.languages||[]).map(x=>'<span>'+e(x.language||"")+(x.proficiency?" · "+e(x.proficiency):"")+"</span>").join("");
   const customs=(content.custom_sections||[]).filter(x=>x.items?.length).map(s=>'<section class="executive-custom"><h2>'+e(s.title||"Custom Section")+"</h2>"+s.items.map(x=>'<article class="executive-custom-item"><div class="executive-entry-head"><h3 class="executive-entry-title">'+e(x.title||"")+(x.subtitle?" · "+e(x.subtitle):"")+'</h3><span class="executive-entry-date">'+e(x.date||"")+"</span></div>"+(x.description?'<p>'+e(x.description)+"</p>":"")+(x.bullets?.length?'<ul>'+bullets(x.bullets)+"</ul>":"")+"</article>").join("")+"</section>").join("");
 
-  root.innerHTML='<div class="resume-template-executive-classic"><header class="executive-header"><div class="executive-name-block"><h1>'+e(p.full_name||"Your Name")+'</h1><p>'+e(p.professional_title||"")+'</p></div><div class="executive-contact">'+contact.join("<br>")+'</div></header><div class="executive-rule"></div><main>'+
+  root.innerHTML='<div class="resume-template-executive-classic"><header class="executive-header">'+photo+'<div class="executive-name-block"><h1>'+e(p.full_name||"Your Name")+'</h1><p>'+e(p.professional_title||"")+'</p></div><div class="executive-contact">'+contact.join("<br>")+'</div></header><div class="executive-rule"></div><main>'+
     section("summary",content.summary?'<p class="executive-profile">'+e(content.summary)+"</p>":"", "Executive Profile")+
     section("career_objective",content.career_objective?'<p class="executive-objective">'+e(content.career_objective)+"</p>":"", "Career Objective")+
     section("experience",experience,"Professional Experience")+section("education",education,"Education")+section("projects",projects,"Selected Projects")+

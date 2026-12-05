@@ -2,10 +2,14 @@
 .resume-preview.template-global_professional{padding:0;background:#fff}
 .resume-template-global-professional{--gp-ink:#202b38;--gp-muted:#586575;--gp-accent:#235b75;--gp-line:#d9e1e7;width:100%;min-height:1050px;padding:40px 48px;color:var(--gp-ink);background:#fff;font-family:Arial,Helvetica,sans-serif;line-height:1.45;box-sizing:border-box}
 .resume-template-global-professional *{box-sizing:border-box}
-.gp-header{padding:0 0 17px;border-bottom:2px solid var(--gp-accent);margin-bottom:22px}
+.gp-header{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 18px;padding:0 0 17px;border-bottom:2px solid var(--gp-accent);margin-bottom:22px}
+.gp-photo{grid-row:1/3;width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid var(--gp-accent)}
+.gp-identity{min-width:0}
+.gp-contact{grid-column:2;display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--gp-muted);font-size:7.8px;overflow-wrap:anywhere}
+.gp-contact span{display:none}
 .gp-header h1{margin:0;font-size:26px;line-height:1.12;font-weight:800;letter-spacing:.15px;overflow-wrap:anywhere}
-.gp-header>p{margin:6px 0 10px;color:var(--gp-accent);font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
-.gp-header>div{display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--gp-muted);font-size:7.8px;overflow-wrap:anywhere}
+.gp-identity>p{margin:6px 0 10px;color:var(--gp-accent);font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.gp-contact{display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--gp-muted);font-size:7.8px;overflow-wrap:anywhere}
 .gp-header a,.resume-template-global-professional a{color:var(--gp-accent);text-decoration:none;overflow-wrap:anywhere}
 .resume-template-global-professional section{margin-bottom:19px}
 .resume-template-global-professional section.is-hidden{display:none}
@@ -27,5 +31,5 @@
 .gp-cert{margin-bottom:6px;font-size:8px;overflow-wrap:anywhere}
 .gp-languages{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:8px}
 .gp-custom{margin-bottom:19px}
-@media(max-width:600px){.resume-template-global-professional{padding:26px 24px}.gp-skills{grid-template-columns:1fr}.gp-entry-head{gap:7px}.gp-entry-date{white-space:normal;text-align:right}}
+@media(max-width:600px){.gp-header{grid-template-columns:64px minmax(0,1fr);gap:0 12px}.gp-photo{width:64px;height:64px}.gp-contact{grid-column:1/-1;margin-top:10px}.resume-template-global-professional{padding:26px 24px}.gp-skills{grid-template-columns:1fr}.gp-entry-head{gap:7px}.gp-entry-date{white-space:normal;text-align:right}}
 @media print{.resume-preview.template-global_professional{padding:0;box-shadow:none;border:0}.resume-template-global-professional{width:210mm;min-height:297mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.resume-template-global-professional section{break-inside:avoid;page-break-inside:avoid}}
