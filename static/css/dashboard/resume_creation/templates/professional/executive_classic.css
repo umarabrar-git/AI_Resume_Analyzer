@@ -2,7 +2,8 @@
 .resume-preview.template-executive_classic{padding:0;background:#fff}
 .resume-template-executive-classic{--navy:#263746;--gold:#a67c32;--ink:#20272e;--muted:#64707a;--line:#d8d5cf;width:100%;min-height:1050px;padding:46px 54px;color:var(--ink);background:#fff;font-family:Georgia,"Times New Roman",serif;line-height:1.45;box-sizing:border-box}
 .resume-template-executive-classic *{box-sizing:border-box}
-.executive-header{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:end}
+.executive-header{display:grid;grid-template-columns:76px minmax(0,1fr) 280px;gap:18px;align-items:center}
+.executive-photo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);}
 .executive-name-block h1{margin:0;color:var(--navy);font-size:31px;line-height:1.05;font-weight:700;letter-spacing:.3px}
 .executive-name-block p{margin:7px 0 0;color:var(--gold);font-family:Arial,Helvetica,sans-serif;font-size:9px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
 .executive-contact{text-align:right;color:var(--muted);font-family:Arial,Helvetica,sans-serif;font-size:7.8px;line-height:1.7}
@@ -29,4 +30,5 @@
 .executive-cert{font-size:8px;margin-bottom:6px}
 .executive-custom{margin-bottom:21px}
 .executive-custom-item{margin-bottom:10px}
+@media(max-width:600px){.resume-template-executive-classic{padding:28px 24px}.executive-header{grid-template-columns:64px minmax(0,1fr);gap:14px}.executive-photo{width:64px;height:64px}.executive-contact{grid-column:1/-1;text-align:left}}
 @media print{.resume-preview.template-executive_classic{padding:0;box-shadow:none;border:0}.resume-template-executive-classic{width:210mm;min-height:297mm;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}.executive-entry,.resume-template-executive-classic section{break-inside:avoid;page-break-inside:avoid}}
