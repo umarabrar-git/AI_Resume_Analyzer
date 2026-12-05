@@ -8,8 +8,8 @@
 .gp-contact{grid-column:2;display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--gp-muted);font-size:7.8px;overflow-wrap:anywhere}
 .gp-contact span{display:none}
 .gp-header h1{margin:0;font-size:26px;line-height:1.12;font-weight:800;letter-spacing:.15px;overflow-wrap:anywhere}
-.gp-header>p{margin:6px 0 10px;color:var(--gp-accent);font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
-.gp-header>div{display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--gp-muted);font-size:7.8px;overflow-wrap:anywhere}
+.gp-identity>p{margin:6px 0 10px;color:var(--gp-accent);font-size:9px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.gp-contact{display:flex;flex-wrap:wrap;gap:5px 13px;color:var(--gp-muted);font-size:7.8px;overflow-wrap:anywhere}
 .gp-header a,.resume-template-global-professional a{color:var(--gp-accent);text-decoration:none;overflow-wrap:anywhere}
 .resume-template-global-professional section{margin-bottom:19px}
 .resume-template-global-professional section.is-hidden{display:none}
