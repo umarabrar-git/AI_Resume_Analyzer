@@ -5,6 +5,7 @@
 .pp-kicker{margin:0 0 5px;color:#dfbd8d;font-size:7pt;font-weight:700;letter-spacing:.18em}
 .pp-heading h1{margin:0;color:#fff;font-size:27pt;line-height:1.08;letter-spacing:-.035em}
 .pp-role-title{margin:8px 0 0;color:#f2e9dc;font-size:12pt;font-weight:600}
+.pp-profile-photo{display:block;width:68px;height:68px;flex:0 0 68px;object-fit:cover;object-position:center;border:2px solid rgba(232,207,169,.85);border-radius:50%;background:#e8ddce}
 .pp-seal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:0 0 66px;height:66px;border:1px solid rgba(232,207,169,.75);border-radius:50%;color:#f0d9b6}
 .pp-seal span{font-size:18pt;font-weight:800;letter-spacing:-.08em}.pp-seal i{display:block;width:27px;height:2px;background:#c99c62}.pp-seal i:last-child{width:15px}
 .pp-contact{display:flex;flex-wrap:wrap;gap:7px 11px;color:#e9dfd1;font-size:8pt}.pp-contact a{color:#fff;text-decoration:underline;text-underline-offset:2px}.pp-contact span{color:#c99c62}
@@ -16,5 +17,5 @@
 .template-sample--property-portfolio{position:relative;overflow:hidden;background:linear-gradient(145deg,#30291f 0 42%,#f7f2ea 42% 100%);border-bottom:3px solid #a9793b}
 .template-sample--property-portfolio::before{content:"";position:absolute;top:15%;left:9%;width:43%;height:5%;background:#dfbd8d;box-shadow:0 9px 0 rgba(255,255,255,.88),0 18px 0 rgba(255,255,255,.55)}
 .template-sample--property-portfolio::after{content:"";position:absolute;right:10%;bottom:12%;width:28%;height:38%;border:2px solid #a9793b;background:repeating-linear-gradient(to bottom,#e8ddce 0 3px,transparent 3px 8px)}
-@media(max-width:640px){.resume-template-property-portfolio .pp-header{padding:20px}.pp-overline{font-size:6pt}.pp-heading h1{font-size:22pt}.pp-seal{flex-basis:52px;height:52px}.pp-thesis{grid-template-columns:1fr;padding:15px 20px;gap:5px}.pp-layout{grid-template-columns:1fr;padding:18px 20px;gap:10px}.pp-sidebar{padding:0;border:0;border-bottom:1px solid var(--pp-line)}.pp-footer{padding:10px 20px;flex-direction:column}}
+@media(max-width:640px){.resume-template-property-portfolio .pp-header{padding:20px}.pp-overline{font-size:6pt}.pp-heading h1{font-size:22pt}.pp-profile-photo{width:52px;height:52px;flex-basis:52px}.pp-seal{flex-basis:52px;height:52px}.pp-thesis{grid-template-columns:1fr;padding:15px 20px;gap:5px}.pp-layout{grid-template-columns:1fr;padding:18px 20px;gap:10px}.pp-sidebar{padding:0;border:0;border-bottom:1px solid var(--pp-line)}.pp-footer{padding:10px 20px;flex-direction:column}}
 @media print{.resume-template-property-portfolio{font-size:9pt}.resume-template-property-portfolio .pp-header,.pp-thesis,.pp-impact{-webkit-print-color-adjust:exact;print-color-adjust:exact}.pp-layout{grid-template-columns:31% 1fr;gap:18px;padding:18px 22px}.pp-section,.pp-role,.pp-project{break-inside:avoid}}

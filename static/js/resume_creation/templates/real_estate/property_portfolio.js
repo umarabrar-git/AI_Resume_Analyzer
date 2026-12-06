@@ -7,6 +7,12 @@ export function renderPropertyPortfolioTemplate(content, escapeHtml) {
   const e = (value) => safe(escapeHtml, value);
   const data = content || {};
   const personal = data.personal_information || {};
+  const photoUrl = typeof personal.profile_photo === "string" && /^https?:\/\//i.test(personal.profile_photo.trim())
+    ? e(personal.profile_photo.trim())
+    : "";
+  const profilePhoto = photoUrl
+    ? '<img class="pp-profile-photo" src="' + photoUrl + '" alt="Profile photo">'
+    : "";
   const hidden = new Set(data.hidden_sections || []);
   const list = (value) => Array.isArray(value) ? value : [];
   const dateRange = (item) => [item.start_date || "", item.current ? "Present" : (item.end_date || "")]
@@ -60,7 +66,7 @@ export function renderPropertyPortfolioTemplate(content, escapeHtml) {
         '<div class="pp-overline"><span>REAL ESTATE / PROPERTY / ASSET STRATEGY</span><span>PROFESSIONAL PORTFOLIO</span></div>' +
         '<div class="pp-heading"><div><p class="pp-kicker">ASSETS · PLACES · PERFORMANCE</p><h1>' + e(personal.full_name || "Your Name") +
         '</h1><p class="pp-role-title">' + e(personal.professional_title || "Real Estate & Property Professional") +
-        '</p></div><div class="pp-seal" aria-hidden="true"><span>RE</span><i></i><i></i></div></div>' +
+        '</p></div>' + profilePhoto + '<div class="pp-seal" aria-hidden="true"><span>RE</span><i></i><i></i></div></div>' +
         '<div class="pp-contact">' + contact.join('<span>•</span>') + "</div>" +
       "</header>" +
       '<div class="pp-thesis"><span>VALUE PROPOSITION</span><strong>' +
