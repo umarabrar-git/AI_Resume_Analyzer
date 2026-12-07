@@ -5,6 +5,8 @@ export function renderRevenueOperatorTemplate(content, escapeHtml) {
     })[char]);
   const data = content || {};
   const person = data.personal_information || {};
+  const photoValue = typeof person.profile_photo === "string" ? person.profile_photo.trim() : "";
+  const photoUrl = /^https?:\/\//i.test(photoValue) ? e(photoValue) : "";
   const hidden = new Set(data.hidden_sections || []);
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section class="ro-section" data-section="' + key + '"><h2>' + title + '</h2>' + body + '</section>' : "";
@@ -36,7 +38,9 @@ export function renderRevenueOperatorTemplate(content, escapeHtml) {
   const credentials = (data.certifications || []).map((item) => '<p><strong>' + e(item.name || "") + '</strong>' +
     (item.issuer ? " · " + e(item.issuer) : "") + "</p>").join("");
   const markup = '<div class="resume-template-revenue-operator"><header class="ro-header">' +
-    '<div class="ro-kicker">SALES / REVENUE OPERATIONS</div><h1>' + e(person.full_name || "Your Name") + '</h1>' +
+    '<div class="ro-kicker">SALES / REVENUE OPERATIONS</div>' +
+    (photoUrl ? '<img class="ro-profile-photo" src="' + photoUrl + '" alt="' + e(person.full_name || "Profile photo") + '" loading="lazy">' : "") +
+    '<h1>' + e(person.full_name || "Your Name") + '</h1>' +
     '<p class="ro-title">' + e(person.professional_title || "Sales & Business Development Professional") + '</p>' +
     '<div class="ro-contact">' + contact.join('<span>/</span>') + '</div></header>' +
     '<div class="ro-proof"><div><strong>PIPELINE</strong><span>Build qualified opportunity flow</span></div>' +
