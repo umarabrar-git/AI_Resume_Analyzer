@@ -5,6 +5,8 @@ export function renderTerritoryStrategistTemplate(content, escapeHtml) {
     })[char]);
   const data = content || {};
   const person = data.personal_information || {};
+  const photoValue = typeof person.profile_photo === "string" ? person.profile_photo.trim() : "";
+  const photoUrl = /^https?:\/\//i.test(photoValue) ? e(photoValue) : "";
   const hidden = new Set(data.hidden_sections || []);
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section class="ts-section" data-section="' + key + '"><h2>' + title + '</h2>' + body + '</section>' : "";
@@ -30,6 +32,7 @@ export function renderTerritoryStrategistTemplate(content, escapeHtml) {
   const languages = (data.languages || []).map((item) => '<div class="ts-language"><strong>' + e(item.language || "") + '</strong><span>' + e(item.proficiency || "") + "</span></div>").join("");
   const markup = '<div class="resume-template-territory-strategist"><header class="ts-header">' +
     '<div class="ts-kicker"><span>SALES STRATEGY / TERRITORY DEVELOPMENT</span><span>PLAN WITH PRECISION. GROW WITH PURPOSE.</span></div>' +
+    (photoUrl ? '<img class="ts-profile-photo" src="' + photoUrl + '" alt="' + e(person.full_name || "Profile photo") + '" loading="lazy">' : "") +
     '<h1>' + e(person.full_name || "Your Name") + '</h1><p class="ts-title">' + e(person.professional_title || "Territory & Strategic Sales Leader") +
     '</p><div class="ts-contact">' + contact.join('<span>•</span>') + "</div></header>" +
     '<div class="ts-principles"><div><strong>01 / MAP</strong><span>Market opportunity</span></div><div><strong>02 / PRIORITIZE</strong><span>Pipeline discipline</span></div><div><strong>03 / DELIVER</strong><span>Durable revenue</span></div></div>' +
