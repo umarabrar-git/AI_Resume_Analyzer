@@ -1,4 +1,10 @@
 /* Templates: Sales & Customer Success */
+/* Optional profile photos */
+.ro-header,.ag-header,.ts-header{position:relative}
+.ro-profile-photo,.ag-profile-photo,.ts-profile-photo{position:absolute;top:38px;right:38px;width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.88);background:#fff}
+.ro-header h1,.ag-header h1,.ts-header h1{padding-right:94px}
+@media(max-width:600px){.ro-profile-photo,.ag-profile-photo,.ts-profile-photo{top:25px;right:21px;width:62px;height:62px}.ro-header h1,.ag-header h1,.ts-header h1{padding-right:76px}}
+
 .resume-preview.template-revenue_operator,.resume-preview.template-account_growth{padding:0;background:#fff}
 .resume-template-revenue-operator{--ro-ink:#182b3b;--ro-blue:#245c86;--ro-muted:#637587;--ro-line:#dce5ec;min-height:1050px;background:#fff;color:var(--ro-ink);font-family:Arial,Helvetica,sans-serif;line-height:1.48}
 .resume-template-revenue-operator *,.resume-template-account-growth *{box-sizing:border-box}
