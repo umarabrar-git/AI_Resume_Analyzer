@@ -5,6 +5,8 @@ export function renderAccountGrowthTemplate(content, escapeHtml) {
     })[char]);
   const data = content || {};
   const person = data.personal_information || {};
+  const photoValue = typeof person.profile_photo === "string" ? person.profile_photo.trim() : "";
+  const photoUrl = /^https?:\/\//i.test(photoValue) ? e(photoValue) : "";
   const hidden = new Set(data.hidden_sections || []);
   const section = (key, title, body) => body && !hidden.has(key)
     ? '<section class="ag-section" data-section="' + key + '"><h2>' + title + '</h2>' + body + '</section>' : "";
@@ -37,6 +39,7 @@ export function renderAccountGrowthTemplate(content, escapeHtml) {
     '</strong><span>' + e(item.proficiency || "") + "</span></div>").join("");
   const markup = '<div class="resume-template-account-growth"><header class="ag-header">' +
     '<div class="ag-brandline"><span>CLIENT PARTNERSHIPS / CUSTOMER SUCCESS</span><span>RELATIONSHIPS THAT COMPOUND</span></div>' +
+    (photoUrl ? '<img class="ag-profile-photo" src="' + photoUrl + '" alt="' + e(person.full_name || "Profile photo") + '" loading="lazy">' : "") +
     '<h1>' + e(person.full_name || "Your Name") + '</h1><p class="ag-title">' +
     e(person.professional_title || "Strategic Accounts & Customer Success Leader") + '</p><div class="ag-contact">' +
     contact.join('<span>•</span>') + '</div></header>' +
