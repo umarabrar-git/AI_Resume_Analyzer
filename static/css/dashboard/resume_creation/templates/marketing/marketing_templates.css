@@ -68,3 +68,9 @@
 .cs-identity,.ss-identity{display:flex;align-items:center;gap:20px;min-width:0}.cs-identity-copy,.ss-identity-copy{min-width:0;flex:1}.cs-profile-photo,.ss-profile-photo{width:88px;height:88px;flex:0 0 88px;object-fit:cover;border-radius:50%;border:3px solid #4e9ca0;background:#eff5f3}.ss-profile-photo{border-color:#c05b43;background:#f6eee9}.cs-identity h1,.ss-identity h1{min-width:0}
 @media(max-width:600px){.cs-profile-photo,.ss-profile-photo{width:72px;height:72px;flex-basis:72px}}
 @media print{.cs-profile-photo,.ss-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Optional Growth Engine profile photo */
+.ge-identity{display:flex;align-items:center;justify-content:space-between;gap:20px;min-width:0}
+.ge-identity-copy{min-width:0;flex:1}
+.ge-profile-photo{display:block;width:88px;height:88px;flex:0 0 88px;object-fit:cover;object-position:center;border:3px solid #b6d64a;border-radius:50%;background:#edf1e7}
+@media(max-width:600px){.ge-identity{gap:12px}.ge-profile-photo{width:72px;height:72px;flex-basis:72px}}
