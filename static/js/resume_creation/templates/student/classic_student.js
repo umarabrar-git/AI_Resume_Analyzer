@@ -1,6 +1,9 @@
 function renderClassicStudentTemplate(content, escapeHtml) {
   const personal = content.personal_information || {};
   const esc = typeof escapeHtml === "function" ? escapeHtml : (value) => String(value || "");
+  const rawProfilePhoto = String(personal.profile_photo || "").trim();
+  const profilePhoto = /^https?:\/\//i.test(rawProfilePhoto) ? esc(rawProfilePhoto) : "";
+  const photoMarkup = profilePhoto ? '<img class="classic-student-profile-photo" src="' + profilePhoto + '" alt="Candidate profile photo" loading="eager" referrerpolicy="no-referrer">' : "";
   const contact = [
     personal.email,
     personal.phone,
@@ -81,6 +84,7 @@ function renderClassicStudentTemplate(content, escapeHtml) {
   return '<div class="resume-template resume-template-classic-student">' +
     '<header class="student-header">' +
       '<div class="student-identity">' +
+        photoMarkup +
         '<h1>' + esc(personal.full_name || "") + '</h1>' +
         (personal.professional_title ? '<p class="student-title">' + esc(personal.professional_title) + '</p>' : '') +
         (contact ? '<p class="student-contact">' + contact + '</p>' : '') +
