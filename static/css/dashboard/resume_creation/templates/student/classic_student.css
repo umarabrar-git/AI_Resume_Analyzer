@@ -121,3 +121,8 @@
     break-inside: avoid;
   }
 }
+
+/* Optional profile photo */
+.resume-template-classic-student .student-identity{display:flex;flex-direction:column;align-items:flex-start}
+.resume-template-classic-student .classic-student-profile-photo{display:block;width:82px;height:82px;object-fit:cover;border-radius:50%;border:3px solid #dbeafe;margin:0 0 14px}
+@media print{.resume-template-classic-student .classic-student-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
