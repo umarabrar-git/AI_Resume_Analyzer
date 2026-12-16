@@ -70,3 +70,9 @@
 .template-sample--civic-record{position:relative;overflow:hidden;background:linear-gradient(180deg,#203b39 0 42%,#f5f7f3 42% 100%);border-bottom:3px solid #b58a4b}
 .template-sample--civic-record::before{content:"";position:absolute;top:13%;left:8%;width:44%;height:4%;background:#c6d8ce;box-shadow:0 8px 0 rgba(255,255,255,.9),0 16px 0 rgba(255,255,255,.55)}
 .template-sample--civic-record::after{content:"";position:absolute;right:8%;bottom:10%;width:28%;height:38%;border-left:2px solid #27645b;background:repeating-linear-gradient(to bottom,#cbd8cf 0 3px,transparent 3px 8px)}
+
+
+/* Optional profile photos for public service templates */
+.pss-profile-photo,.mi-profile-photo{display:block;width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.85);margin:0 0 15px;box-shadow:0 2px 10px rgba(0,0,0,.16)}
+@media(max-width:600px){.pss-profile-photo,.mi-profile-photo{width:68px;height:68px}}
+@media print{.pss-profile-photo,.mi-profile-photo{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
